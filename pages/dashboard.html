@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GlobeTrotter | Explore</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND EFFECTS
+    ========================================== -->
+
+    <div class="background-effects">
+
+        <div class="background-orb orb-one"></div>
+        <div class="background-orb orb-two"></div>
+        <div class="background-grid"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="navbar-left">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+            >
+
+                <div class="brand-icon">
+                    G
+                </div>
+
+                <div class="brand-text">
+                    <span>Globe</span>Trotter
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <nav class="desktop-nav">
+
+            <a
+                href="dashboard.html"
+                class="nav-link active"
+            >
+                Explore
+            </a>
+
+            <a
+                href="my-trips.html"
+                class="nav-link"
+            >
+                My Trips
+            </a>
+
+            <a
+                href="community.html"
+                class="nav-link"
+            >
+                Community
+            </a>
+
+            <a
+                href="calendar.html"
+                class="nav-link"
+            >
+                Calendar
+            </a>
+
+        </nav>
+
+
+        <div class="navbar-right">
+
+            <button
+                class="notification-button"
+                id="notificationButton"
+                title="Notifications"
+            >
+                <span>◌</span>
+                <div class="notification-dot"></div>
+            </button>
+
+
+            <div
+                class="profile-menu-wrapper"
+                id="profileMenuWrapper"
+            >
+
+                <button
+                    class="profile-button"
+                    id="profileButton"
+                >
+
+                    <div
+                        class="profile-avatar"
+                        id="profileAvatar"
+                    >
+                        A
+                    </div>
+
+                    <div class="profile-info">
+
+                        <span
+                            class="profile-name"
+                            id="profileName"
+                        >
+                            Traveller
+                        </span>
+
+                        <span class="profile-role">
+                            Explorer
+                        </span>
+
+                    </div>
+
+                    <span class="profile-arrow">
+                        ▾
+                    </span>
+
+                </button>
+
+
+                <div
+                    class="profile-dropdown"
+                    id="profileDropdown"
+                >
+
+                    <a href="profile.html">
+                        <span>◯</span>
+                        My Profile
+                    </a>
+
+                    <a href="my-trips.html">
+                        <span>▣</span>
+                        My Trips
+                    </a>
+
+                    <a href="settings.html">
+                        <span>⚙</span>
+                        Settings
+                    </a>
+
+                    <div class="dropdown-divider"></div>
+
+                    <button
+                        id="logoutButton"
+                        class="logout-button"
+                    >
+                        <span>↪</span>
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MOBILE NAV
+    ========================================== -->
+
+    <div class="mobile-nav">
+
+        <a
+            href="dashboard.html"
+            class="mobile-nav-item active"
+        >
+            <span>⌂</span>
+            <small>Explore</small>
+        </a>
+
+        <a
+            href="my-trips.html"
+            class="mobile-nav-item"
+        >
+            <span>▣</span>
+            <small>Trips</small>
+        </a>
+
+        <a
+            href="create-trip.html"
+            class="mobile-create-button"
+        >
+            +
+        </a>
+
+        <a
+            href="community.html"
+            class="mobile-nav-item"
+        >
+            <span>◉</span>
+            <small>Community</small>
+        </a>
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span>○</span>
+            <small>Profile</small>
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="dashboard-container">
+
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Your next adventure starts here
+                </div>
+
+
+                <h1>
+                    Where will you
+                    <span>go next?</span>
+                </h1>
+
+
+                <p>
+                    Discover destinations, plan unforgettable
+                    trips and keep every adventure organized
+                    in one place.
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary-button"
+                        id="heroPlanTripButton"
+                    >
+                        <span>+</span>
+                        Plan a new trip
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="exploreButton"
+                    >
+                        Explore destinations
+                        <span>↓</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-visual">
+
+                <div class="hero-map">
+
+                    <div class="map-line line-one"></div>
+                    <div class="map-line line-two"></div>
+                    <div class="map-line line-three"></div>
+
+
+                    <div class="map-pin pin-one">
+                        <span></span>
+                    </div>
+
+                    <div class="map-pin pin-two">
+                        <span></span>
+                    </div>
+
+                    <div class="map-pin pin-three">
+                        <span></span>
+                    </div>
+
+
+                    <div class="map-route"></div>
+
+
+                    <div class="floating-location-card">
+
+                        <div class="location-icon">
+                            ✦
+                        </div>
+
+                        <div>
+
+                            <span class="floating-label">
+                                Trending destination
+                            </span>
+
+                            <strong>
+                                Kyoto, Japan
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-stats-card">
+
+                        <span class="stats-number">
+                            24
+                        </span>
+
+                        <span class="stats-text">
+                            places<br>
+                            to explore
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SEARCH SECTION
+        ====================================== -->
+
+        <section
+            class="search-section"
+            id="destinationSearchSection"
+        >
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="destinationSearch"
+                    placeholder="Search destinations, cities or countries..."
+                    autocomplete="off"
+                >
+
+                <button
+                    class="clear-search"
+                    id="clearSearch"
+                    aria-label="Clear search"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="search-controls">
+
+                <button
+                    class="filter-control"
+                    id="groupButton"
+                >
+                    Group by
+                    <span>⌄</span>
+                </button>
+
+
+                <button
+                    class="filter-control"
+                    id="filterButton"
+                >
+                    Filter
+                    <span>⌄</span>
+                </button>
+
+
+                <button
+                    class="filter-control"
+                    id="sortButton"
+                >
+                    Sort by
+                    <span>⌄</span>
+                </button>
+
+            </div>
+
+
+            <div
+                class="search-result-message"
+                id="searchResultMessage"
+            >
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             TOP DESTINATIONS
+        ====================================== -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        INSPIRATION
+                    </span>
+
+                    <h2>
+                        Top regional selections
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="text-button"
+                    id="viewAllDestinations"
+                >
+                    View all
+                    <span>→</span>
+                </button>
+
+            </div>
+
+
+            <div
+                class="destination-grid"
+                id="destinationGrid"
+            >
+
+                <!-- JS inserts destinations -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PREVIOUS TRIPS
+        ====================================== -->
+
+        <section class="content-section trips-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        YOUR JOURNEY
+                    </span>
+
+                    <h2>
+                        Previous trips
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="text-button"
+                    id="viewAllTrips"
+                >
+                    View all
+                    <span>→</span>
+                </button>
+
+            </div>
+
+
+            <div
+                class="trip-grid"
+                id="tripGrid"
+            >
+
+                <!-- JS inserts trips -->
+
+            </div>
+
+
+            <!-- Empty trips state -->
+
+            <div
+                class="empty-trips"
+                id="emptyTrips"
+                hidden
+            >
+
+                <div class="empty-icon">
+                    ✈
+                </div>
+
+                <h3>
+                    Your travel story starts here
+                </h3>
+
+                <p>
+                    You haven't created a trip yet.
+                    Start planning your first adventure.
+                </p>
+
+                <button
+                    class="primary-button"
+                    id="emptyPlanButton"
+                >
+                    + Plan your first trip
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CTA
+        ====================================== -->
+
+        <section class="create-trip-cta">
+
+            <div class="cta-decoration decoration-one"></div>
+            <div class="cta-decoration decoration-two"></div>
+
+
+            <div class="cta-content">
+
+                <span class="cta-label">
+                    READY TO GO?
+                </span>
+
+                <h2>
+                    Turn your travel idea<br>
+                    into an itinerary.
+                </h2>
+
+                <p>
+                    Pick a destination, set your dates,
+                    choose your activities and let
+                    GlobeTrotter organize everything.
+                </p>
+
+
+                <button
+                    class="primary-button cta-button"
+                    id="ctaPlanButton"
+                >
+                    Start planning
+                    <span>→</span>
+                </button>
+
+            </div>
+
+
+            <div class="cta-illustration">
+
+                <div class="passport-card">
+
+                    <div class="passport-top">
+                        GLOBETROTTER
+                    </div>
+
+                    <div class="passport-symbol">
+                        ✈
+                    </div>
+
+                    <div class="passport-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         NOTIFICATION PANEL
+    ========================================== -->
+
+    <div
+        class="notification-panel"
+        id="notificationPanel"
+    >
+
+        <div class="notification-header">
+
+            <strong>
+                Notifications
+            </strong>
+
+            <button
+                id="closeNotifications"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+                ✈
+            </div>
+
+            <div>
+
+                <strong>
+                    Welcome to GlobeTrotter!
+                </strong>
+
+                <p>
+                    Start planning your next adventure.
+                </p>
+
+                <small>
+                    Just now
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+                ★
+            </div>
+
+            <div>
+
+                <strong>
+                    New destinations available
+                </strong>
+
+                <p>
+                    Explore our latest recommendations.
+                </p>
+
+                <small>
+                    Today
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         FILTER MODAL
+    ========================================== -->
+
+    <div
+        class="modal-overlay"
+        id="filterModal"
+    >
+
+        <div class="filter-modal">
+
+            <button
+                class="modal-close"
+                id="closeFilterModal"
+            >
+                ×
+            </button>
+
+            <span class="section-eyebrow">
+                FILTER
+            </span>
+
+            <h2>
+                Refine destinations
+            </h2>
+
+            <div class="filter-options">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Asia"
+                        class="region-filter"
+                    >
+                    Asia
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Europe"
+                        class="region-filter"
+                    >
+                    Europe
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Americas"
+                        class="region-filter"
+                    >
+                    Americas
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Africa"
+                        class="region-filter"
+                    >
+                    Africa
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Oceania"
+                        class="region-filter"
+                    >
+                    Oceania
+                </label>
+
+            </div>
+
+
+            <button
+                class="primary-button full-width"
+                id="applyFilters"
+            >
+                Apply filters
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>
