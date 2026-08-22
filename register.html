@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =====================================================
+         BASIC DOCUMENT INFORMATION
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Create your GlobeTrotter account"
+    >
+
+    <title>GlobeTrotter | Register</title>
+
+
+    <!-- =====================================================
+         REGISTER PAGE CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/register.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         PAGE
+    ====================================================== -->
+
+    <main class="registration-page">
+
+
+        <!-- =================================================
+             BACKGROUND DECORATIONS
+        ================================================== -->
+
+        <div
+            class="background-circle circle-one"
+        ></div>
+
+        <div
+            class="background-circle circle-two"
+        ></div>
+
+
+        <!-- =================================================
+             REGISTRATION CARD
+        ================================================== -->
+
+        <section class="registration-card">
+
+
+            <!-- =================================================
+                 TOP NAVIGATION
+            ================================================== -->
+
+            <div class="top-navigation">
+
+                <button
+                    type="button"
+                    id="backToLogin"
+                    class="back-button"
+                >
+
+                    <span class="back-arrow">
+                        ←
+                    </span>
+
+                    <span>
+                        Back to login
+                    </span>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 LOGO
+            ================================================== -->
+
+            <div class="logo-section">
+
+                <div class="logo-circle">
+
+                    <span>
+                        G
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BRAND
+            ================================================== -->
+
+            <div class="brand-section">
+
+                <h1>
+                    Create your account
+                </h1>
+
+                <p>
+                    Start planning your next journey with
+                    GlobeTrotter.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROFILE PHOTO
+            ================================================== -->
+
+            <div class="photo-section">
+
+
+                <!-- Hidden file input -->
+
+                <input
+                    type="file"
+                    id="profilePhoto"
+                    name="profilePhoto"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                >
+
+
+                <!-- Photo preview -->
+
+                <button
+                    type="button"
+                    id="photoButton"
+                    class="photo-button"
+                    aria-label="Upload profile photo"
+                >
+
+                    <img
+                        id="photoPreview"
+                        class="photo-preview hidden"
+                        alt="Profile photo preview"
+                    >
+
+
+                    <div
+                        id="photoPlaceholder"
+                        class="photo-placeholder"
+                    >
+
+                        <svg
+                            width="26"
+                            height="26"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                            />
+
+                            <path
+                                d="M5 21
+                                a7 7 0 0 1 14 0"
+                            />
+
+                        </svg>
+
+                    </div>
+
+                </button>
+
+
+                <p class="photo-title">
+                    Profile photo
+                </p>
+
+                <p class="photo-description">
+                    Optional · JPG, PNG or WEBP
+                </p>
+
+
+                <p
+                    id="photoError"
+                    class="error-message photo-error"
+                ></p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REGISTRATION FORM
+            ================================================== -->
+
+            <form
+                id="registrationForm"
+                class="registration-form"
+                novalidate
+            >
+
+
+                <!-- =================================================
+                     NAME ROW
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <!-- FIRST NAME -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="firstName"
+                            class="form-label"
+                        >
+                            First Name
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            class="form-input"
+                            placeholder="First name"
+                            autocomplete="given-name"
+                        >
+
+
+                        <p
+                            id="firstNameError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+
+
+                    <!-- LAST NAME -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="lastName"
+                            class="form-label"
+                        >
+                            Last Name
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            class="form-input"
+                            placeholder="Last name"
+                            autocomplete="family-name"
+                        >
+
+
+                        <p
+                            id="lastNameError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EMAIL + PHONE ROW
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="email"
+                            class="form-label"
+                        >
+                            Email Address
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="Email address"
+                            autocomplete="email"
+                        >
+
+
+                        <p
+                            id="emailError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="phone"
+                            class="form-label"
+                        >
+                            Phone Number
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            class="form-input"
+                            placeholder="Phone number"
+                            autocomplete="tel"
+                        >
+
+
+                        <p
+                            id="phoneError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CITY + COUNTRY
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <!-- CITY -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="city"
+                            class="form-label"
+                        >
+                            City
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            class="form-input"
+                            placeholder="Your city"
+                            autocomplete="address-level2"
+                        >
+
+
+                        <p
+                            id="cityError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+
+
+                    <!-- COUNTRY -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="country"
+                            class="form-label"
+                        >
+                            Country
+                        </label>
+
+
+                        <select
+                            id="country"
+                            name="country"
+                            class="form-input select-input"
+                        >
+
+                            <option
+                                value=""
+                            >
+                                Select country
+                            </option>
+
+
+                            <option value="India">
+                                India
+                            </option>
+
+                            <option value="United States">
+                                United States
+                            </option>
+
+                            <option value="United Kingdom">
+                                United Kingdom
+                            </option>
+
+                            <option value="Canada">
+                                Canada
+                            </option>
+
+                            <option value="Australia">
+                                Australia
+                            </option>
+
+                            <option value="Germany">
+                                Germany
+                            </option>
+
+                            <option value="France">
+                                France
+                            </option>
+
+                            <option value="Japan">
+                                Japan
+                            </option>
+
+                            <option value="Singapore">
+                                Singapore
+                            </option>
+
+                            <option value="United Arab Emirates">
+                                United Arab Emirates
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <p
+                            id="countryError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PASSWORD ROW
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="password"
+                            class="form-label"
+                        >
+                            Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-input"
+                                placeholder="Create password"
+                                autocomplete="new-password"
+                            >
+
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+
+                        <p
+                            id="passwordError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="confirmPassword"
+                            class="form-label"
+                        >
+                            Confirm Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                class="form-input"
+                                placeholder="Repeat password"
+                                autocomplete="new-password"
+                            >
+
+
+                            <button
+                                type="button"
+                                id="toggleConfirmPassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+
+                        <p
+                            id="confirmPasswordError"
+                            class="error-message"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ADDITIONAL INFORMATION
+                ================================================== -->
+
+                <div class="form-group full-width">
+
+                    <label
+                        for="additionalInfo"
+                        class="form-label"
+                    >
+                        Additional Information
+                    </label>
+
+
+                    <textarea
+                        id="additionalInfo"
+                        name="additionalInfo"
+                        class="form-textarea"
+                        placeholder="Tell us a little about yourself, your travel interests, or anything else..."
+                        maxlength="500"
+                    ></textarea>
+
+
+                    <div class="textarea-footer">
+
+                        <p
+                            id="additionalInfoError"
+                            class="error-message"
+                        ></p>
+
+                        <span
+                            id="characterCount"
+                            class="character-count"
+                        >
+                            0 / 500
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TERMS
+                ================================================== -->
+
+                <div class="terms-section">
+
+                    <label class="terms-label">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span class="terms-text">
+
+                            I agree to the
+                            <button
+                                type="button"
+                                class="inline-link"
+                                id="termsButton"
+                            >
+                                Terms & Conditions
+                            </button>
+
+                            and
+
+                            <button
+                                type="button"
+                                class="inline-link"
+                                id="privacyButton"
+                            >
+                                Privacy Policy
+                            </button>
+
+                        </span>
+
+                    </label>
+
+
+                    <p
+                        id="termsError"
+                        class="error-message"
+                    ></p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     REGISTER BUTTON
+                ================================================== -->
+
+                <button
+                    type="submit"
+                    id="registerUserButton"
+                    class="register-user-button"
+                >
+
+                    <span
+                        id="registerButtonText"
+                    >
+                        Register User
+                    </span>
+
+
+                    <span
+                        id="registerLoader"
+                        class="loader hidden"
+                    ></span>
+
+                </button>
+
+
+
+                <!-- =================================================
+                     FORM MESSAGE
+                ================================================== -->
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+
+                <!-- =================================================
+                     LOGIN LINK
+                ================================================== -->
+
+                <div class="login-link-section">
+
+                    <span>
+                        Already have an account?
+                    </span>
+
+
+                    <button
+                        type="button"
+                        id="loginLink"
+                        class="login-link"
+                    >
+                        Login
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         SUCCESS MODAL
+    ====================================================== -->
+
+    <div
+        id="successModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="success-modal">
+
+            <div class="success-icon">
+
+                <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+
+                    <path
+                        d="M20 6 9 17l-5-5"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <h2>
+                Account created!
+            </h2>
+
+
+            <p>
+                Welcome to GlobeTrotter.
+                Your account has been created successfully.
+            </p>
+
+
+            <button
+                type="button"
+                id="continueButton"
+                class="register-user-button"
+            >
+                Continue to Login
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>

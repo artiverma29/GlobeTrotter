@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="GlobeTrotter - Personalized Travel Planning"
+    >
+
+    <title>GlobeTrotter | Login</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         MAIN AUTHENTICATION PAGE
+    ====================================================== -->
+
+    <main class="auth-page">
+
+        <!-- Background decorative elements -->
+        <div class="background-decoration decoration-one"></div>
+        <div class="background-decoration decoration-two"></div>
+        <div class="background-decoration decoration-three"></div>
+
+
+        <!-- =================================================
+             LOGIN CARD
+        ================================================== -->
+
+        <section class="login-card">
+
+            <!-- Logo -->
+            <div class="logo-container">
+
+                <div class="logo-circle">
+                    <span>G</span>
+                </div>
+
+            </div>
+
+
+            <!-- Brand -->
+            <div class="brand-section">
+
+                <h1 class="brand-name">
+                    GlobeTrotter
+                </h1>
+
+                <p class="brand-tagline">
+                    Plan your journey, your way.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================== -->
+
+            <form
+                id="loginForm"
+                class="login-form"
+                novalidate
+            >
+
+                <!-- =============================================
+                     USERNAME
+                ============================================== -->
+
+                <div class="form-group">
+
+                    <label
+                        for="username"
+                        class="form-label"
+                    >
+                        Username
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <span class="input-icon">
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M20 21a8 8 0 0 0-16 0"
+                                />
+
+                                <circle
+                                    cx="12"
+                                    cy="7"
+                                    r="4"
+                                />
+                            </svg>
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-input"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                        >
+
+                    </div>
+
+
+                    <p
+                        id="usernameError"
+                        class="error-message"
+                    ></p>
+
+                </div>
+
+
+
+                <!-- =============================================
+                     PASSWORD
+                ============================================== -->
+
+                <div class="form-group">
+
+                    <label
+                        for="password"
+                        class="form-label"
+                    >
+                        Password
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <span class="input-icon">
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect
+                                    x="3"
+                                    y="11"
+                                    width="18"
+                                    height="10"
+                                    rx="2"
+                                />
+
+                                <path
+                                    d="M7 11V7a5 5 0 0 1 10 0v4"
+                                />
+                            </svg>
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input password-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                        >
+
+
+                        <!-- Show / Hide Password -->
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                        >
+
+                            <svg
+                                id="eyeIcon"
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+                                <path
+                                    d="M2 12s3.5-6 10-6
+                                    10 6 10 6-3.5 6-10 6
+                                    S2 12 2 12Z"
+                                />
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="3"
+                                />
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="passwordError"
+                        class="error-message"
+                    ></p>
+
+                </div>
+
+
+
+                <!-- =============================================
+                     REMEMBER ME + FORGOT PASSWORD
+                ============================================== -->
+
+                <div class="form-options">
+
+                    <label class="remember-container">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                            name="rememberMe"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span class="remember-text">
+                            Remember me
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        id="forgotPassword"
+                        class="forgot-button"
+                    >
+                        Forgot password?
+                    </button>
+
+                </div>
+
+
+
+                <!-- =============================================
+                     LOGIN BUTTON
+                ============================================== -->
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+
+                    <span
+                        id="loginButtonText"
+                    >
+                        Login
+                    </span>
+
+
+                    <span
+                        id="loginLoader"
+                        class="loader hidden"
+                    ></span>
+
+                </button>
+
+
+
+                <!-- =============================================
+                     FORM MESSAGE
+                ============================================== -->
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+
+                <!-- =============================================
+                     REGISTER
+                ============================================== -->
+
+                <div class="register-section">
+
+                    <span class="register-text">
+                        Don't have an account?
+                    </span>
+
+
+                    <button
+                        type="button"
+                        id="registerButton"
+                        class="register-button"
+                    >
+                        Sign up
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FORGOT PASSWORD MODAL
+    ====================================================== -->
+
+    <div
+        id="forgotModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal">
+
+            <button
+                type="button"
+                id="closeModal"
+                class="modal-close"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <div class="modal-icon">
+
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path
+                        d="M4 4h16v16H4z"
+                    />
+
+                    <path
+                        d="m4 7 8 6 8-6"
+                    />
+                </svg>
+
+            </div>
+
+
+            <h2>
+                Forgot your password?
+            </h2>
+
+
+            <p class="modal-description">
+                Enter your email address and we'll send you
+                instructions to reset your password.
+            </p>
+
+
+            <form id="forgotForm">
+
+                <div class="form-group">
+
+                    <label
+                        for="resetEmail"
+                        class="form-label"
+                    >
+                        Email address
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="resetEmail"
+                        class="modal-input"
+                        placeholder="you@example.com"
+                    >
+
+
+                    <p
+                        id="resetEmailError"
+                        class="error-message"
+                    ></p>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Send reset link
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
