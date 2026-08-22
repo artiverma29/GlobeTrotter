@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GlobeTrotter | My Trips</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/trips.css"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- Background decoration -->
+
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="top-navbar">
+
+        <div class="brand-area">
+
+            <div
+                class="brand-logo"
+                onclick="goHome()"
+            >
+                G
+            </div>
+
+            <div class="brand-name">
+                GlobeTrotter
+            </div>
+
+        </div>
+
+
+        <nav class="navbar-links">
+
+            <a
+                href="../index.html"
+            >
+                Home
+            </a>
+
+            <a
+                href="trips.html"
+                class="active"
+            >
+                My Trips
+            </a>
+
+            <a
+                href="create-trip.html"
+            >
+                Plan a Trip
+            </a>
+
+        </nav>
+
+
+        <div class="navbar-right">
+
+            <button
+                class="notification-btn"
+                id="notificationBtn"
+                title="Notifications"
+            >
+                <span>●</span>
+            </button>
+
+            <button
+                class="profile-button"
+                id="profileButton"
+            >
+                <span id="profileInitial">G</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="trips-page">
+
+        <!-- PAGE HEADER -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <div class="eyebrow">
+                    YOUR JOURNEYS
+                </div>
+
+                <h1>
+                    My Trips
+                </h1>
+
+                <p>
+                    Keep track of your upcoming adventures,
+                    ongoing journeys and memories from places
+                    you've already explored.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="createTripBtn"
+            >
+                <span class="plus-icon">+</span>
+                Plan a new trip
+            </button>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="trip-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon upcoming-icon">
+                    ✈
+                </div>
+
+                <div>
+
+                    <span class="stat-label">
+                        Upcoming
+                    </span>
+
+                    <strong
+                        id="upcomingCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon ongoing-icon">
+                    ◉
+                </div>
+
+                <div>
+
+                    <span class="stat-label">
+                        Ongoing
+                    </span>
+
+                    <strong
+                        id="ongoingCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon completed-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span class="stat-label">
+                        Completed
+                    </span>
+
+                    <strong
+                        id="completedCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon countries-icon">
+                    ◈
+                </div>
+
+                <div>
+
+                    <span class="stat-label">
+                        Places visited
+                    </span>
+
+                    <strong
+                        id="countriesCount"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FILTER BAR ================= -->
+
+        <section class="trip-toolbar">
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="tripSearch"
+                    placeholder="Search your trips..."
+                >
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+                <button
+                    class="filter-btn active"
+                    data-filter="all"
+                >
+                    All
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="upcoming"
+                >
+                    Upcoming
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="ongoing"
+                >
+                    Ongoing
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="completed"
+                >
+                    Completed
+                </button>
+
+            </div>
+
+
+            <select
+                id="sortTrips"
+                class="sort-select"
+            >
+
+                <option value="date">
+                    Sort by date
+                </option>
+
+                <option value="name">
+                    Sort by name
+                </option>
+
+                <option value="budget">
+                    Sort by budget
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- ================= TRIPS ================= -->
+
+        <section class="trip-section">
+
+            <div class="section-title-row">
+
+                <div>
+
+                    <h2>
+                        Your journeys
+                    </h2>
+
+                    <span
+                        id="tripResultText"
+                    >
+                        Showing all trips
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="tripGrid"
+                class="trip-grid"
+            >
+                <!-- JavaScript inserts cards here -->
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="emptyState"
+                class="empty-state hidden"
+            >
+
+                <div class="empty-illustration">
+                    ✈
+                </div>
+
+                <h3>
+                    No trips found
+                </h3>
+
+                <p>
+                    Your next adventure is waiting.
+                    Start planning your first trip.
+                </p>
+
+                <button
+                    class="primary-btn"
+                    onclick="goToCreateTrip()"
+                >
+                    Plan your first trip
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= PROFILE MENU ================= -->
+
+    <div
+        id="profileMenu"
+        class="profile-menu hidden"
+    >
+
+        <div class="profile-menu-header">
+
+            <div
+                class="profile-avatar"
+                id="menuAvatar"
+            >
+                G
+            </div>
+
+            <div>
+
+                <strong
+                    id="menuUsername"
+                >
+                    Guest
+                </strong>
+
+                <span>
+                    GlobeTrotter
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-divider"></div>
+
+
+        <button
+            onclick="openProfile()"
+        >
+            <span>◯</span>
+            My Profile
+        </button>
+
+
+        <button
+            onclick="openCalendar()"
+        >
+            <span>□</span>
+            Calendar
+        </button>
+
+
+        <button
+            onclick="openCommunity()"
+        >
+            <span>◎</span>
+            Community
+        </button>
+
+
+        <div class="menu-divider"></div>
+
+
+        <button
+            class="logout-option"
+            onclick="logoutUser()"
+        >
+            <span>↪</span>
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- ================= TRIP DETAILS MODAL ================= -->
+
+    <div
+        id="tripModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="trip-modal">
+
+            <button
+                class="modal-close"
+                onclick="closeTripModal()"
+            >
+                ×
+            </button>
+
+
+            <div
+                id="modalHero"
+                class="modal-hero"
+            >
+
+                <div class="modal-hero-overlay"></div>
+
+                <div class="modal-hero-content">
+
+                    <span
+                        id="modalStatus"
+                        class="status-badge"
+                    >
+                        Upcoming
+                    </span>
+
+                    <h2
+                        id="modalTitle"
+                    >
+                        Trip
+                    </h2>
+
+                    <p
+                        id="modalDestination"
+                    >
+                        Destination
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="modal-info-grid">
+
+                    <div>
+                        <span>Date</span>
+                        <strong id="modalDate">
+                            —
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Duration</span>
+                        <strong id="modalDuration">
+                            —
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Budget</span>
+                        <strong id="modalBudget">
+                            —
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Activities</span>
+                        <strong id="modalActivities">
+                            —
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-description">
+
+                    <span>
+                        About this trip
+                    </span>
+
+                    <p
+                        id="modalDescription"
+                    >
+                        —
+                    </p>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        class="secondary-btn"
+                        onclick="editSelectedTrip()"
+                    >
+                        Edit trip
+                    </button>
+
+                    <button
+                        class="primary-btn"
+                        onclick="openSelectedTrip()"
+                    >
+                        View itinerary
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="../js/app.js"></script>
+    <script src="../js/trips.js"></script>
+
+</body>
+
+</html>
